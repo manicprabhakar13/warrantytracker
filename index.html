@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0D1B2A">
+<title>WarrantyVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#00D2A0;--prd:#00B48A;--hdr:#0D1B2A;--hdr2:#1B2D45;--bg:#F5F7FA;--card:#FFF;--tx:#1a1a2e;--tx2:#555;--tx3:#888;--tx4:#aaa;--wrn:#FFB800;--urg:#FF6B35;--dng:#FF4757;--pur:#6C5CE7;--blu:#4285F4;--ff:'DM Sans',sans-serif;--fd:'Bricolage Grotesque',sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow:hidden}body{font-family:var(--ff);background:var(--hdr);color:var(--tx);height:100%;overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{display:none}*{scrollbar-width:none}
+input,textarea,button,select{font-family:var(--ff)}
+#app{max-width:430px;margin:0 auto;height:100%;height:100dvh;position:relative;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.page{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes sr{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sl{0%,100%{top:5%}50%{top:90%}}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes si{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tt{0%{transform:translateY(20px) translateX(-50%);opacity:0}10%{transform:translateY(0) translateX(-50%);opacity:1}85%{transform:translateY(0) translateX(-50%);opacity:1}100%{transform:translateY(-10px) translateX(-50%);opacity:0}}
+.afu{animation:fu .35s ease-out both}.asr{animation:sr .3s ease-out both}
+svg.i{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.hdr{background:linear-gradient(145deg,var(--hdr)0%,var(--hdr2)55%,#162538 100%);padding:calc(var(--sat) + 14px) 20px 22px;border-radius:0 0 24px 24px;position:relative;overflow:hidden;flex-shrink:0}
+.hdr::before{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,210,160,.07),transparent);top:-60px;right:-40px}
+.ht{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.logo{font-family:var(--fd);font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px}.logo b{color:var(--pri);font-weight:800}
+.ls{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+.nb{width:42px;height:42px;border-radius:13px;border:none;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+.nb:active{background:rgba(255,255,255,.14)}
+.bdg{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--urg);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.sts{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.sb{flex:1;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 8px;text-align:center;border:1px solid rgba(255,255,255,.04)}
+.sn{font-family:var(--fd);font-size:20px;font-weight:700}.sl{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.sw{position:relative;margin-top:12px;z-index:1}
+.si{width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06);color:#fff;font-size:13px;outline:none}
+.si::placeholder{color:rgba(255,255,255,.3)}
+.sii{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.4;display:flex}
+.ar{display:flex;gap:10px;padding:14px 20px 0;flex-shrink:0}
+.a1{flex:1;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--pri),var(--prd));color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 16px rgba(0,210,160,.28)}
+.a1:active{transform:scale(.97)}.a2{flex:1;padding:13px;border-radius:13px;border:1.5px solid rgba(0,0,0,.07);background:#fff;color:var(--tx);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.a2:active{transform:scale(.97)}
+.fr{display:flex;gap:6px;padding:12px 20px 6px;overflow-x:auto;flex-shrink:0}
+.ft{padding:7px 16px;border-radius:20px;font-size:11px;font-weight:600;border:none;cursor:pointer;white-space:nowrap;background:#fff;color:var(--tx3)}.ft.on{background:var(--tx);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pl{padding:6px 20px 20px}
+.pc{background:var(--card);border-radius:16px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04),0 3px 12px rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.04)}
+.pc:active{transform:scale(.99)}.pa{position:absolute;top:0;left:0;right:0;height:3px}
+.pb{display:flex;gap:12px;align-items:flex-start}
+.pi{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pcc{flex:1;min-width:0}.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.pn{font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps{font-size:11px;color:var(--tx3);margin-top:1px}
+.pg{padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap;letter-spacing:.3px;flex-shrink:0}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px;font-size:11px}
+.pdl{font-size:9px;color:var(--tx4);text-transform:uppercase;letter-spacing:.5px}.pdv{color:var(--tx2);margin-top:1px}
+.pba{display:flex;gap:6px;margin-top:12px}
+.bc{flex:1;padding:7px 0;border-radius:9px;border:none;background:linear-gradient(135deg,var(--pri),var(--prd));color:#fff;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.bc:active{transform:scale(.96)}
+.be{flex:1;padding:7px 0;border-radius:9px;border:1px solid rgba(0,0,0,.07);background:#FAFBFC;color:var(--tx2);font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.be:active{transform:scale(.96)}.bd{padding:7px 10px;border-radius:9px;border:1px solid rgba(255,71,87,.12);background:rgba(255,71,87,.04);color:var(--dng);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bd:active{transform:scale(.96)}
+.emp{text-align:center;padding:40px 20px}.empi{margin-bottom:10px;color:var(--tx4)}.empt{color:var(--tx3);font-size:13px}
+.ov{position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+.ov .page{flex:1;overflow-y:auto}
+.ovh{padding:calc(var(--sat) + 12px) 20px 12px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:#fff;z-index:10}
+.ovb{background:none;border:none;font-size:14px;color:var(--tx3);cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:4px}
+.ovt{font-size:16px;font-weight:700;color:var(--tx);font-family:var(--fd)}
+.ovs{background:linear-gradient(135deg,var(--pri),var(--prd));border:none;color:#fff;padding:7px 18px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
+.ovs:active{transform:scale(.96)}
+.fby{padding:18px 20px 120px}
+.fl{font-size:10px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;display:block}
+.fi{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(0,0,0,.07);background:#FAFBFC;font-size:13px;outline:none}.fi:focus{border-color:var(--pri);background:#fff}.fi::placeholder{color:#ccc}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg{margin-bottom:14px}
+.fs{background:#F8FAFB;border-radius:16px;padding:14px;margin-bottom:14px;border:1px solid rgba(0,0,0,.04)}
+.fst{font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.fta{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(0,0,0,.07);background:#FAFBFC;font-size:13px;outline:none;min-height:56px;resize:vertical}.fta:focus{border-color:var(--pri);background:#fff}
+.fh{font-size:10px;color:var(--tx4);margin-top:5px;display:flex;align-items:center;gap:4px}
+.chs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.ch{padding:7px 12px;border-radius:20px;font-size:11px;border:1.5px solid rgba(0,0,0,.07);background:#fff;color:#666;cursor:pointer;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:5px}
+.ch:active{transform:scale(.95)}.ch.s{border-color:var(--pri);background:rgba(0,210,160,.08);color:var(--prd);font-weight:600}.ch.sp{border-color:var(--pur);background:rgba(108,92,231,.08);color:var(--pur);font-weight:600}
+.ib{border-radius:12px;padding:11px 14px;margin-bottom:14px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500}
+.ibg{background:rgba(0,210,160,.06);color:var(--prd)}.iby{background:rgba(255,184,0,.08);color:#B38600}
+.gcb{width:100%;padding:13px;border-radius:13px;border:1.5px solid rgba(66,133,244,.18);background:rgba(66,133,244,.04);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--blu);margin-top:6px}
+.gcb:active{transform:scale(.97)}
+.ip{width:100%;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1.5px solid rgba(0,0,0,.07);position:relative}
+.ip img{width:100%;display:block;max-height:180px;object-fit:cover}
+.ip span{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:3px 10px;border-radius:8px;display:flex;align-items:center;gap:4px}
+.ni2{padding:14px;border-radius:13px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fi .2s}
+.bs{background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(var(--sab) + 32px);width:100%;max-width:430px;animation:su .35s cubic-bezier(.32,.72,0,1)}
+.bsh{width:36px;height:4px;border-radius:2px;background:#ddd;margin:0 auto 18px}
+.cbk{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .15s}
+.cbx{background:#fff;border-radius:18px;padding:26px 22px 18px;width:100%;max-width:300px;text-align:center;animation:si .2s ease-out}
+.scn{position:fixed;inset:0;background:#000;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:430px;margin:0 auto}
+.sfr{width:260px;height:350px;border:2px solid rgba(0,210,160,.45);border-radius:14px;position:relative;overflow:hidden;background:rgba(0,210,160,.02)}
+.sc{position:absolute;width:26px;height:26px;border-color:var(--pri);border-style:solid}
+.sc1{top:7px;left:7px;border-width:3px 0 0 3px;border-radius:7px 0 0 0}
+.sc2{top:7px;right:7px;border-width:3px 3px 0 0;border-radius:0 7px 0 0}
+.sc3{bottom:7px;left:7px;border-width:0 0 3px 3px;border-radius:0 0 0 7px}
+.sc4{bottom:7px;right:7px;border-width:0 3px 3px 0;border-radius:0 0 7px 0}
+.sll{position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,var(--pri),transparent);box-shadow:0 0 18px var(--pri);animation:sl 2s ease-in-out infinite}
+.so{display:flex;gap:12px;margin-top:28px}
+.sop{padding:13px 22px;border-radius:13px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px}
+.sop:active{background:rgba(255,255,255,.1);transform:scale(.96)}
+.sca{margin-top:28px;padding:9px 28px;background:none;border:1px solid rgba(255,255,255,.18);border-radius:20px;color:rgba(255,255,255,.6);font-size:13px;cursor:pointer}
+.tst{position:fixed;bottom:100px;left:50%;background:var(--tx);color:#fff;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:500;z-index:400;animation:tt 2.5s ease-in-out both;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90%}
+.bng{background:rgba(0,210,160,.08);border:1px solid rgba(0,210,160,.18);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:12px;color:var(--prd);font-weight:500;display:flex;align-items:center;gap:6px}
+.bny{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.18);border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:12px;color:#B38600;font-weight:500;display:flex;align-items:center;gap:6px}
+.hd{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" class="hd">
+<input type="file" id="galIn" accept="image/*,.pdf" class="hd">
+<script>
+// ─── INLINE SVG ICONS (no CDN needed) ───────────────────────────────
+const _i={
+  'thermometer-snowflake':'<path d="M12 9a4 4 0 0 0-2 7.5"/><path d="M12 3v2"/><path d="M12 9v4"/><circle cx="12" cy="17" r="3"/><path d="M2 6h2"/><path d="M5 3 3.5 4.5"/><path d="M5 9 3.5 7.5"/>',
+  'washing-machine':'<rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M12 8a5 5 0 0 0-3.5 1.5"/><circle cx="7" cy="5.5" r=".5" fill="currentColor"/><circle cx="10" cy="5.5" r=".5" fill="currentColor"/>',
+  'microwave':'<rect x="2" y="4" width="20" height="15" rx="2"/><rect x="5" y="7" width="10" height="9" rx="1"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="18" y1="11" x2="18" y2="11.01"/><line x1="18" y1="14" x2="18" y2="14.01"/>',
+  'blend':'<path d="M6 4h12l-3 14H9z"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M6 4c0-1 .6-2 2-2h8c1.4 0 2 1 2 2"/>',
+  'monitor':'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  'laptop':'<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/><path d="M2 16h20l-1.5 3H3.5z"/>',
+  'smartphone':'<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/>',
+  'air-vent':'<path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M18.3 17.7a2.5 2.5 0 0 1-3.16 3.83 2.53 2.53 0 0 1-1.14-2V12"/><path d="M6.6 15.6A2 2 0 1 0 10 17v-5"/>',
+  'shirt':'<path d="M20.38 3.46 16 2 12 6 8 2 3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
+  'fan':'<path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"/><circle cx="12" cy="12" r="1"/>',
+  'camera':'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  'speaker':'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><line x1="12" y1="6" x2="12" y2="6.01"/>',
+  'headphones':'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  'watch':'<circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.51 17.35-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"/>',
+  'tablet-smartphone':'<rect x="5" y="2" width="14" height="16" rx="2"/><path d="M2 14h6"/><path d="M2 18h6"/><rect x="2" y="10" width="6" height="12" rx="1"/>',
+  'printer':'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  'wifi':'<path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12" y2="20.01"/>',
+  'flame':'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  'droplets':'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+  'shower-head':'<path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/>',
+  'package':'<path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>',
+  'bell':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  'search':'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  'scan-line':'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/>',
+  'plus':'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  'phone':'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  'pencil':'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  'trash-2':'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+  'x':'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  'arrow-left':'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  'check-circle':'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  'calendar-check':'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/>',
+  'calendar-plus':'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/>',
+  'alert-triangle':'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17.01"/>',
+  'alert-circle':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/>',
+  'clock':'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  'receipt':'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 10h8"/><path d="M8 14h4"/>',
+  'file-text':'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  'lightbulb':'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  'phone-forwarded':'<polyline points="18 2 22 6 18 10"/><line x1="14" y1="6" x2="22" y2="6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  'image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  'sparkles':'<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>'
+};
+
+function I(name,size){const s=size||16;const p=_i[name]||_i['package'];return`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24">${p}</svg>`}
+
+// ─── DATA ───────────────────────────────────────────────────────────
+const IC={refrigerator:'thermometer-snowflake',fridge:'thermometer-snowflake',washing:'washing-machine',washer:'washing-machine',microwave:'microwave',mixer:'blend',grinder:'blend',tv:'monitor',television:'monitor',laptop:'laptop',phone:'smartphone',mobile:'smartphone',ac:'air-vent',air:'air-vent',iron:'shirt',vacuum:'fan',camera:'camera',speaker:'speaker',headphone:'headphones',watch:'watch',tablet:'tablet-smartphone',printer:'printer',router:'wifi',oven:'flame',purifier:'droplets',geyser:'shower-head'};
+const CA=['Refrigerator','Washing Machine','Microwave','Mixer/Grinder','Television','Laptop','Mobile Phone','Air Conditioner','Water Purifier','Vacuum Cleaner','Camera','Speaker','Headphones','Smart Watch','Tablet','Printer','Router','Oven','Dishwasher','Iron','Geyser','Other'];
+const WO=[{l:'3 Mon',m:3},{l:'6 Mon',m:6},{l:'1 Year',m:12},{l:'2 Years',m:24},{l:'3 Years',m:36},{l:'5 Years',m:60},{l:'10 Years',m:120}];
+const RO=[{l:'1 Week',d:7},{l:'2 Weeks',d:14},{l:'1 Month',d:30},{l:'2 Months',d:60}];
+const CN={samsung:'1800-40-7267',lg:'1800-315-9999',apple:'000-800-040-1966',sony:'1800-103-7799',bajaj:'1800-209-5858',philips:'1800-102-2929',whirlpool:'1800-208-1800',bosch:'1800-266-1880',dyson:'1800-209-6330',godrej:'1800-209-5511',haier:'1800-102-9999',ifb:'1800-3000-5678',voltas:'1800-266-4555','blue star':'1800-209-1177',kent:'1800-100-1000',mi:'1800-103-6286',xiaomi:'1800-103-6286',oneplus:'1800-102-8411',realme:'1800-102-2777',panasonic:'1800-103-1333',hitachi:'1800-209-7474',dell:'1800-425-4026',hp:'1800-108-4747',lenovo:'1800-419-7555',asus:'1800-209-0365',oppo:'1800-103-2777',vivo:'1800-102-0101',crompton:'1800-419-0505',havells:'1800-103-1313',prestige:'1800-425-0505',preethi:'1800-425-2505'};
+const SP=[
+{id:'s1',name:'Samsung French Door Refrigerator',brand:'Samsung',model:'RF28T5A04SR',serial:'ZJ4H700382B',category:'Refrigerator',purchaseDate:'2024-06-15',warrantyMonths:24,expiryDate:'2026-06-15',customerCare:'1800-40-7267',price:'₹78,990',retailer:'Amazon',invoiceNo:'INV-4892731',reminderDays:14,notes:'Extended warranty purchased',img:''},
+{id:'s2',name:'LG Front Load Washing Machine',brand:'LG',model:'FHM1408BDL',serial:'MX9K20194',category:'Washing Machine',purchaseDate:'2025-01-10',warrantyMonths:36,expiryDate:'2028-01-10',customerCare:'1800-315-9999',price:'₹42,490',retailer:'Flipkart',invoiceNo:'OD4291836251',reminderDays:30,notes:'',img:''},
+{id:'s3',name:'Apple MacBook Air M3',brand:'Apple',model:'MXCV3HN/A',serial:'C02FN3YMQ6LR',category:'Laptop',purchaseDate:'2025-09-20',warrantyMonths:12,expiryDate:'2026-09-20',customerCare:'000-800-040-1966',price:'₹1,14,900',retailer:'Amazon',invoiceNo:'INV-7283916',reminderDays:30,notes:'AppleCare+ eligible',img:''},
+{id:'s4',name:'Dyson V15 Detect Vacuum',brand:'Dyson',model:'V15 Detect Absolute',serial:'JK8-IN-NKA2847',category:'Vacuum Cleaner',purchaseDate:'2025-11-05',warrantyMonths:24,expiryDate:'2027-11-05',customerCare:'1800-209-6330',price:'₹62,900',retailer:'Flipkart',invoiceNo:'OD8371625489',reminderDays:14,notes:'',img:''},
+{id:'s5',name:'Sony Bravia 55" 4K TV',brand:'Sony',model:'KD-55X80L',serial:'S01-5283741-IN',category:'Television',purchaseDate:'2024-11-25',warrantyMonths:12,expiryDate:'2025-11-25',customerCare:'1800-103-7799',price:'₹64,990',retailer:'Amazon',invoiceNo:'INV-3847261',reminderDays:7,notes:'',img:''},
+{id:'s6',name:'Bajaj Majesty Microwave',brand:'Bajaj',model:'2504ETC',serial:'BJ20241108429',category:'Microwave',purchaseDate:'2025-02-01',warrantyMonths:12,expiryDate:'2026-02-01',customerCare:'1800-209-5858',price:'₹9,299',retailer:'Amazon',invoiceNo:'INV-9284716',reminderDays:7,notes:'',img:''}];
+
+const gi=s=>{const l=(s||'').toLowerCase();for(const[k,v]of Object.entries(IC))if(l.includes(k))return v;return'package'};
+const du=d=>{const n=new Date;n.setHours(0,0,0,0);const t=new Date(d);t.setHours(0,0,0,0);return Math.ceil((t-n)/864e5)};
+const fd=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const am=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x.toISOString().split('T')[0]};
+const ui=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ec=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+const gc=b=>CN[(b||'').toLowerCase()]||'';
+const ws=m=>m>=12?(m/12)+' Year'+(m>12?'s':''):m+' Months';
+const gs=p=>{const d=du(p.expiryDate);if(d<0)return{c:'var(--dng)',bg:'rgba(255,71,87,.08)',t:'Expired'};if(d<=15)return{c:'var(--urg)',bg:'rgba(255,107,53,.08)',t:d+'d left'};if(d<=60)return{c:'var(--wrn)',bg:'rgba(255,184,0,.08)',t:d+'d left'};return{c:'var(--pri)',bg:'rgba(0,210,160,.05)',t:d+'d left'}};
+
+let P=JSON.parse(localStorage.getItem('wv_p')||'null')||[...SP];
+let V='home',S='',F='all',EP=null,CP=null,DI=null,FM={},SI=null,ST=[];
+const sv=()=>localStorage.setItem('wv_p',JSON.stringify(P));
+function tst(m){const e=document.createElement('div');e.className='tst';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2700)}
+
+const ci=document.getElementById('camIn'),gli=document.getElementById('galIn');
+function hic(f){if(!f)return;const r=new FileReader;r.onload=e=>{SI=e.target.result;V='sa1';R();ST.push(setTimeout(()=>{V='sa2';R()},1500));ST.push(setTimeout(()=>{V='sa3';R()},3200));ST.push(setTimeout(()=>{oF({_s:1,name:'',brand:'',model:'',serial:'',category:'Other',purchaseDate:new Date().toISOString().split('T')[0],price:'',retailer:'',invoiceNo:'',warrantyMonths:null,customerCare:'',reminderDays:14,notes:'',img:SI})},4500))};r.readAsDataURL(f)}
+ci.onchange=e=>{if(e.target.files[0])hic(e.target.files[0]);e.target.value=''};
+gli.onchange=e=>{if(e.target.files[0])hic(e.target.files[0]);e.target.value=''};
+
+function oF(d){FM={name:'',brand:'',model:'',serial:'',category:'Other',purchaseDate:new Date().toISOString().split('T')[0],warrantyMonths:12,customerCare:'',price:'',retailer:'',invoiceNo:'',reminderDays:14,notes:'',img:'',_s:0,_af:0,...(d||{})};if(!FM.expiryDate&&FM.purchaseDate&&FM.warrantyMonths)FM.expiryDate=am(FM.purchaseDate,FM.warrantyMonths);EP=d?.id?d:null;V='form';R()}
+function eP(id){const p=P.find(x=>x.id===id);if(p)oF({...p})}
+function rc(){if(FM.purchaseDate&&FM.warrantyMonths)FM.expiryDate=am(FM.purchaseDate,FM.warrantyMonths)}
+function ac(){const n=gc(FM.brand);if(n&&FM.customerCare!==n){FM.customerCare=n;FM._af=1;R()}}
+function sP(){
+  if(!FM.name.trim()){tst('Please enter a product name');return}
+  if(!FM.purchaseDate){tst('Please select purchase date');return}
+  if(!FM.warrantyMonths){tst('Please select warranty period');return}
+  rc();const d={id:EP?.id||ui(),name:FM.name.trim(),brand:FM.brand.trim(),model:FM.model.trim(),serial:FM.serial.trim(),category:FM.category,purchaseDate:FM.purchaseDate,warrantyMonths:FM.warrantyMonths,expiryDate:FM.expiryDate,customerCare:FM.customerCare.trim(),price:FM.price.trim(),retailer:FM.retailer.trim(),invoiceNo:FM.invoiceNo.trim(),reminderDays:FM.reminderDays,notes:FM.notes.trim(),img:FM.img||''};
+  if(EP?.id)P=P.map(p=>p.id===EP.id?d:p);else P.unshift(d);
+  sv();EP=null;SI=null;V='home';R();tst('Product saved successfully!')
+}
+function aCal(){
+  if(!FM.name||!FM.expiryDate){tst('Fill name & warranty first');return}
+  const s=FM.expiryDate.replace(/-/g,''),t=encodeURIComponent('Warranty Expiring: '+FM.name),
+  det=encodeURIComponent(`Product: ${FM.name}\nBrand: ${FM.brand}\nModel: ${FM.model}\nSerial: ${FM.serial}\nCare: ${FM.customerCare}\n\nExpires ${fd(FM.expiryDate)}`);
+  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${t}&dates=${s}/${s}&details=${det}&sf=true`,'_blank')
+}
+
+function R(){
+  const app=document.getElementById('app'),ov=document.getElementById('ov');ov.innerHTML='';
+  if(V==='home'||V==='notif'){rH(app);if(V==='notif')rN(ov)}
+  else if(V==='form'){rH(app);rF(ov)}
+  else if(V==='scan'){rH(app);rS(ov)}
+  else if(V.startsWith('sa')){rH(app);rSA(ov)}
+  if(CP)rCS(ov);if(DI)rDC(ov)
+}
+
+function rH(a){
+  const act=P.filter(p=>du(p.expiryDate)>15).length,exp=P.filter(p=>{const d=du(p.expiryDate);return d>=0&&d<=15}).length,xp=P.filter(p=>du(p.expiryDate)<0).length,al=exp+xp;
+  const ls=P.filter(p=>{const d=du(p.expiryDate);if(F==='active')return d>15;if(F==='expiring')return d>=0&&d<=15;if(F==='expired')return d<0;return 1}).filter(p=>{if(!S)return 1;const s=S.toLowerCase();return p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.model.toLowerCase().includes(s)}).sort((a,b)=>du(a.expiryDate)-du(b.expiryDate));
+  a.innerHTML=`<div class="hdr"><div class="ht"><div><div class="logo"><b>W</b>arranty<b>Vault</b></div><div class="ls">${P.length} product${P.length!==1?'s':''} tracked</div></div><button class="nb" onclick="V='notif';R()">${I('bell',20)}${al>0?`<span class="bdg">${al}</span>`:''}</button></div><div class="sts"><div class="sb"><div class="sn" style="color:var(--pri)">${act}</div><div class="sl">Active</div></div><div class="sb"><div class="sn" style="color:var(--urg)">${exp}</div><div class="sl">Expiring</div></div><div class="sb"><div class="sn" style="color:var(--dng)">${xp}</div><div class="sl">Expired</div></div></div><div class="sw"><span class="sii">${I('search',14)}</span><input class="si" placeholder="Search products, brands..." value="${ec(S)}" oninput="S=this.value;R()"></div></div>
+  <div class="ar"><button class="a1" onclick="V='scan';R()">${I('scan-line',15)} Scan Invoice</button><button class="a2" onclick="oF()">${I('plus',15)} Add Manually</button></div>
+  <div class="fr">${['all','active','expiring','expired'].map(f=>`<button class="ft ${F===f?'on':''}" onclick="F='${f}';R()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div>
+  <div class="page"><div class="pl">${ls.length===0?`<div class="emp afu"><div class="empi">${I(S?'search':'package',40)}</div><div class="empt">${S?'No products found':'No products yet'}</div></div>`:
+  ls.map((p,i)=>{const s=gs(p),d=du(p.expiryDate);return`<div class="pc afu" style="animation-delay:${i*.04}s"><div class="pa" style="background:linear-gradient(90deg,${s.c},${s.c}88)"></div><div class="pb"><div class="pi" style="background:rgba(66,133,244,.08);color:#4a5568">${I(gi(p.category||p.name),24)}</div><div class="pcc"><div class="ph"><div style="min-width:0"><div class="pn">${ec(p.name)}</div><div class="ps">${ec(p.brand)} · ${ec(p.model)}</div></div><span class="pg" style="color:${s.c};background:${s.bg}">${s.t}</span></div><div class="pd"><div><div class="pdl">Purchased</div><div class="pdv">${fd(p.purchaseDate)}</div></div><div><div class="pdl">Expires</div><div class="pdv" style="color:${d<=15?s.c:'var(--tx2)'};font-weight:${d<=15?600:400}">${fd(p.expiryDate)}</div></div><div><div class="pdl">Serial</div><div class="pdv" style="font-size:10px">${ec(p.serial||'—')}</div></div><div><div class="pdl">Warranty</div><div class="pdv">${ws(p.warrantyMonths)}</div></div></div><div class="pba">${p.customerCare?`<button class="bc" onclick="event.stopPropagation();CP=P.find(x=>x.id==='${p.id}');R()">${I('phone',12)} Call</button>`:''}<button class="be" onclick="event.stopPropagation();eP('${p.id}')">${I('pencil',12)} Edit</button><button class="bd" onclick="event.stopPropagation();DI='${p.id}';R()">${I('trash-2',12)}</button></div></div></div></div>`}).join('')}</div></div>
+  `
+}
+
+function rF(o){
+  const ie=!!EP?.id&&!FM._s,is=FM._s;
+  o.innerHTML=`<div class="ov asr"><div class="ovh"><button class="ovb" onclick="V='home';EP=null;SI=null;R()">${I('x',14)} Cancel</button><span class="ovt">${ie?'Edit Product':'Add Product'}</span><button class="ovs" onclick="sP()">Save</button></div><div class="page"><div class="fby">
+  ${is?`<div class="bng">${I('check-circle',14)} Invoice captured! Fill in the details below.</div>`:''}
+  ${FM.img?`<div class="ip"><img src="${FM.img}"><span>${I('file-text',12)} Invoice</span></div>`:''}
+  <label class="fl">Category</label><div class="chs">${CA.map(c=>`<span class="ch ${FM.category===c?'s':''}" onclick="FM.category='${c}';R()">${I(gi(c),14)} ${c}</span>`).join('')}</div>
+  <div class="fg"><label class="fl">Product Name *</label><input class="fi" value="${ec(FM.name)}" oninput="FM.name=this.value" placeholder="e.g. Samsung Refrigerator"></div>
+  <div class="f2 fg"><div><label class="fl">Brand</label><input class="fi" value="${ec(FM.brand)}" oninput="FM.brand=this.value;ac()" placeholder="Samsung"></div><div><label class="fl">Model</label><input class="fi" value="${ec(FM.model)}" oninput="FM.model=this.value" placeholder="RT28T3042"></div></div>
+  <div class="fg"><label class="fl">Serial Number</label><input class="fi" value="${ec(FM.serial)}" oninput="FM.serial=this.value" placeholder="ZJ4H700382B"></div>
+  <div class="fs"><div class="fst">${I('receipt',14)} Purchase Details</div><div class="f2" style="margin-bottom:10px"><div><label class="fl">Purchase Date *</label><input type="date" class="fi" value="${FM.purchaseDate}" onchange="FM.purchaseDate=this.value;rc();R()"></div><div><label class="fl">Price</label><input class="fi" value="${ec(FM.price)}" oninput="FM.price=this.value" placeholder="₹0"></div></div><div class="f2"><div><label class="fl">Retailer</label><input class="fi" value="${ec(FM.retailer)}" oninput="FM.retailer=this.value" placeholder="Amazon"></div><div><label class="fl">Invoice No.</label><input class="fi" value="${ec(FM.invoiceNo)}" oninput="FM.invoiceNo=this.value" placeholder="INV-XXX"></div></div></div>
+  <label class="fl">Warranty Period</label>
+  ${!FM.warrantyMonths&&is?`<div class="bny">${I('alert-triangle',14)} Please select warranty period:</div>`:''}
+  <div class="chs">${WO.map(w=>`<span class="ch ${FM.warrantyMonths===w.m?'s':''}" onclick="FM.warrantyMonths=${w.m};rc();R()">${w.l}</span>`).join('')}</div>
+  ${FM.expiryDate?`<div class="ib ibg">${I('calendar-check',14)} Expires on ${fd(FM.expiryDate)}</div>`:''}
+  <div class="fg"><label class="fl">Customer Care Number</label><input class="fi" value="${ec(FM.customerCare)}" oninput="FM.customerCare=this.value" placeholder="1800-XXX-XXXX" type="tel"><div class="fh">${FM._af?I('phone-forwarded',12)+' Auto-filled from database':I('lightbulb',12)+' Type brand above — number auto-fills'}</div></div>
+  <label class="fl">Reminder Before Expiry</label><div class="chs">${RO.map(r=>`<span class="ch ${FM.reminderDays===r.d?'sp':''}" onclick="FM.reminderDays=${r.d};R()">${r.l}</span>`).join('')}</div>
+  <div class="fg"><label class="fl">Notes</label><textarea class="fta" oninput="FM.notes=this.value" placeholder="Extended warranty, AMC...">${ec(FM.notes)}</textarea></div>
+  <button class="gcb" onclick="aCal()">${I('calendar-plus',14)} Add Reminder to Google Calendar</button>
+  </div></div></div>`
+}
+
+function rN(o){
+  const it=P.map(p=>({...p,days:du(p.expiryDate)})).filter(p=>p.days<=60).sort((a,b)=>a.days-b.days);
+  o.innerHTML=`<div class="ov asr"><div class="ovh"><button class="ovb" onclick="V='home';R()">${I('arrow-left',14)} Back</button><span class="ovt">Notifications</span><span style="background:var(--urg);color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:9px">${it.length}</span></div><div class="page"><div style="padding:18px 20px 100px">
+  ${it.length===0?`<div class="emp afu"><div class="empi">${I('sparkles',40)}</div><div class="empt">No warranties expiring soon!</div></div>`:it.map((p,i)=>{const d=p.days,ex=d<0,ur=d>=0&&d<=15;const bg=ex?'rgba(255,71,87,.06)':ur?'rgba(255,107,53,.06)':'rgba(255,184,0,.04)';const bc=ex?'rgba(255,71,87,.15)':ur?'rgba(255,107,53,.12)':'rgba(255,184,0,.12)';const co=ex?'var(--dng)':ur?'var(--urg)':'#CC9500';const em=ex?'alert-triangle':d<=7?'alert-circle':d<=15?'clock':'clock';const tx=ex?`Expired ${Math.abs(d)}d ago`:d===0?'Expires TODAY!':`Expires in ${d}d`;return`<div class="ni2 afu" style="background:${bg};border:1px solid ${bc};animation-delay:${i*.04}s"><span style="color:#4a5568;background:rgba(66,133,244,.08);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${I(gi(p.category||p.name),22)}</span><div style="flex:1"><div style="font-size:13px;font-weight:600">${ec(p.name)}</div><div style="font-size:11px;font-weight:600;color:${co};margin-top:2px">${tx}</div><div style="font-size:10px;color:#999;margin-top:5px">${fd(p.expiryDate)} · ${ec(p.brand)}</div></div><span style="color:${co}">${I(em,18)}</span></div>`}).join('')}
+  </div></div></div>`
+}
+
+function rCS(o){if(!CP)return;o.innerHTML+=`<div class="bk" onclick="CP=null;R()"><div class="bs" onclick="event.stopPropagation()"><div class="bsh"></div><div style="text-align:center;color:#4a5568;display:flex;justify-content:center"><span style="background:rgba(66,133,244,.08);width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center">${I(gi(CP.category||CP.name),32)}</span></div><div style="font-family:var(--fd);font-size:17px;font-weight:700;text-align:center;margin-top:10px">${ec(CP.brand)} Support</div><div style="font-size:26px;font-weight:700;color:var(--prd);text-align:center;margin:12px 0;letter-spacing:1.5px">${ec(CP.customerCare)}</div><div style="font-size:11px;color:#999;text-align:center">${ec(CP.name)} · ${ec(CP.serial||'—')}</div><div style="display:flex;gap:10px;margin-top:20px"><button style="flex:1;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--pri),var(--prd));color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px" onclick="window.location.href='tel:${(CP.customerCare||'').replace(/[^0-9+]/g,'')}'"><span style="color:#fff">${I('phone',16)}</span> Call Now</button><button style="padding:13px 22px;border-radius:13px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#666;font-size:13px;cursor:pointer" onclick="CP=null;R()">Close</button></div></div></div>`}
+
+function rDC(o){const p=P.find(x=>x.id===DI);if(!p){DI=null;return}o.innerHTML+=`<div class="cbk" onclick="DI=null;R()"><div class="cbx" onclick="event.stopPropagation()"><div style="font-family:var(--fd);font-size:17px;font-weight:700;margin-bottom:8px">Delete Product?</div><div style="font-size:13px;color:var(--tx2);margin-bottom:22px;line-height:1.5">"${ec(p.name)}" will be permanently removed.</div><div style="display:flex;gap:8px"><button style="flex:1;padding:11px;border-radius:11px;border:1px solid rgba(0,0,0,.1);background:#fff;font-size:13px;font-weight:600;cursor:pointer" onclick="DI=null;R()">Cancel</button><button style="flex:1;padding:11px;border-radius:11px;border:none;background:var(--dng);color:#fff;font-size:13px;font-weight:600;cursor:pointer" onclick="P=P.filter(p=>p.id!==DI);sv();DI=null;R();tst('Product deleted')">Delete</button></div></div></div>`}
+
+function rS(o){o.innerHTML=`<div class="scn"><div class="sfr"><div class="sc sc1"></div><div class="sc sc2"></div><div class="sc sc3"></div><div class="sc sc4"></div><div style="position:absolute;inset:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><p style="color:rgba(255,255,255,.5);font-size:13px;text-align:center;line-height:1.6">Capture your invoice<br>to add product details</p></div></div><div class="so"><button class="sop" onclick="document.getElementById('camIn').click()"><span style="color:#fff">${I('camera',16)}</span> Camera</button><button class="sop" onclick="document.getElementById('galIn').click()"><span style="color:#fff">${I('image',16)}</span> Gallery</button></div><button class="sca" onclick="V='home';R()">Cancel</button></div>`}
+
+function rSA(o){let c='';if(V==='sa1')c=`<div class="sll"></div><div style="position:absolute;inset:30px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color:var(--pri);font-size:13px;animation:pu 1s infinite">Scanning document...</p></div>`;else if(V==='sa2')c=`<div style="position:absolute;inset:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="width:32px;height:32px;border:3px solid var(--pri);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite"></div><p style="color:var(--pri);font-size:13px">Reading invoice...</p></div>`;else c=`<div style="position:absolute;inset:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="color:var(--pri);animation:si .3s ease-out">${I('check-circle',44)}</div><p style="color:var(--pri);font-size:13px">Invoice captured!</p></div>`;
+o.innerHTML=`<div class="scn"><div class="sfr"><div class="sc sc1"></div><div class="sc sc2"></div><div class="sc sc3"></div><div class="sc sc4"></div>${c}</div><button class="sca" onclick="ST.forEach(t=>clearTimeout(t));ST=[];V='home';R()">Cancel</button></div>`}
+
+// PWA
+const mf={name:"WarrantyVault",short_name:"WarrantyVault",start_url:".",display:"standalone",background_color:"#F5F7FA",theme_color:"#0D1B2A",icons:[{src:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#0D1B2A"/><text x="50" y="62" text-anchor="middle" font-size="48" font-family="sans-serif" font-weight="bold" fill="#00D2A0">W</text></svg>'),sizes:"512x512",type:"image/svg+xml"}]};
+const lnk=document.createElement('link');lnk.rel='manifest';lnk.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/json'}));document.head.appendChild(lnk);
+R()
+</script>
+</body>
+</html>
